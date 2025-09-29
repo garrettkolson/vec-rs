@@ -1,10 +1,10 @@
 use actix_web::App;
-use embedding_web::server::*;
+use crate::server::*;
 
 #[actix_web::main]
 async fn main() -> std::io::Result<()> {
-    // Initialise shared store
-    let store = Data::new(embedding_web::SharedStore::default());
+    // Initialize shared store
+    let store = Data::new(crate::SharedStore::default());
 
     println!("🌀  Embedding web server listening on http://0.0.0.0:8080");
 

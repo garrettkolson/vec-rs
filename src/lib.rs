@@ -4,8 +4,11 @@
 //! It’s internally wrapped in an `Arc<RwLock<_>>` so all handlers can safely share a single instance.  
 //! The public API is identical to the earlier example, but all functions take &self (not &mut).
 
+pub mod server;
+
 use std::collections::HashMap;
 use std::sync::RwLock;
+use std::sync::Arc;
 use thiserror::Error;
 
 /// Supported distance metrics

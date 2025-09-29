@@ -6,11 +6,11 @@ use actix_web::{
 use serde::{Deserialize, Serialize};
 use std::sync::Arc;
 
-use crate::{EmbeddingStore, Metric, ShareableStore};
+use crate::{EmbeddingStore, Metric, SharedStore};
 
 /// Convenience type aliases
-pub type JsonResult<T> = actix_web::Result<HttpResponse, actix_web::Error>;
-pub type StoreData = Data<shared!<EmbeddingStore>>;
+pub type JsonResult = actix_web::Result<HttpResponse, actix_web::Error>;
+pub type StoreData = actix_web::web::Data<EmbeddingStore>;
 
 /// ---------- Request / Response structs ----------
 

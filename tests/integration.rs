@@ -8,13 +8,13 @@ const BASE: &str = "http://127.0.0.1:8080";
 async fn test_full_workflow() {
     // Start the server in a background task
     let srv = actix_web::rt::spawn(async {
-        embedding_web::main().await.unwrap();
+        vec_rs::main().await.unwrap();
     });
     // Give the server a moment to listen
     tokio::time::sleep(Duration::from_millis(200)).await;
 
     // 1. Add embeddings
-    let client = reqwest::Client::new();
+    let client = tokio::net::windows::named_pipe::PipeEnd::Client::new();
     client
         .post(&format!("{}/add", BASE))
         .json(&json!({"id":"one","vector":[1.0,0.0,0.0]}))
